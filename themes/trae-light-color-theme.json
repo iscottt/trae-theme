@@ -225,6 +225,8 @@
     "search.resultsInfoForeground": "#31353A",
     "statusBar.background": "#0000",
     "statusBar.noFolderBackground": "#0000",
+    "statusBar.foreground": "#31353A",
+    "statusBar.noFolderForeground": "#31353A",
     "sideBarSectionHeader.foreground": "#31353A",
     "panelTitle.inactiveForeground": "#5B6066",
     "panelTitle.activeForeground": "#111214",
