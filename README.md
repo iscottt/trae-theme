@@ -101,12 +101,14 @@ Trae CN 编辑器内置三套主题的完整移植，可直接在 Cursor / VS Co
 - **新增侧边栏右边框**：Trae 原主题没有定义 `sideBar.border`，而侧边栏与编辑器同底色（暗色都是 `#1A1B1D`），视觉上糊成一片。本版补了一条竖线，色值取自各套自身已有的分隔色系：暗色 `#E0E2F22E`（在 `#1A1B1D` 上呈 `#3E3F43`）、深蓝 `#B0C0F42E`（呈 `#333A4C`）、亮色 `#4D6B992e`（在 `#FFF` 上呈 `#DFE4ED`）。
 - **亮色底栏文字**：Trae 亮色把 `statusBar.background` 设成 `#0000`（透明，靠 Trae 自绘），却没定义 `statusBar.foreground`，Cursor 里透明底露出浅灰工作区、文字却沿用 VS Code 的白色默认值，底栏等于看不见。本版为亮色补 `statusBar.foreground` / `statusBar.noFolderForeground` 为 `#31353A`（同编辑器正文色），在浅灰底上对比度约 10:1。
 
-以上两条是本版相对 Trae 原版仅有的主动改动，其余色值一律未动。
+- **Git 改动文件统一蓝色**：Trae 原主题没定义 `gitDecoration.*`，Cursor 里走 VS Code 默认的黄（已修改 `#E2C08D`）和绿（新增/未跟踪 `#73C991`），与这套配色不搭。本版把 `modified` / `added` / `untracked` / `renamed` / `deleted` / `stageModified` / `stageDeleted` 七个状态统一成各套自己的蓝色：暗色与深蓝用 `#80BBFF`（原主题常量色），亮色用 `#2F6AE5`（沿用 `#4078F2` 函数蓝色相压深一档，白底对比度 4.9:1）。`ignored` 保持灰色、`conflicting` 保持红色，避免忽略文件和冲突告警失去提示。
+
+以上三条是本版相对 Trae 原版仅有的主动改动，其余色值一律未动。
 - 原文件里有一处笔误 `"button.separator": "#ODOEOF2E"`（含字母 O），属无效色值，一并保留未改。
 
 ## 安装
 
-已通过 VSIX 安装到：`~/.cursor/extensions/local.trae-dark-1.1.3`
+已通过 VSIX 安装到：`~/.cursor/extensions/local.trae-dark-1.1.4`
 
 1. `⌘⇧P` → `Developer: Reload Window`
 2. `⌘K ⌘T` → 选择 `Trae Dark` / `Trae Deep Blue` / `Trae Light`
