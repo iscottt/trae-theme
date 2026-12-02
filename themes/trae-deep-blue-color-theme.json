@@ -237,6 +237,7 @@
     "tab.inactiveForeground": "#9599A6",
     "tab.unfocusedActiveForeground": "#D1D3DB",
     "sideBar.background": "#181D27",
+    "sideBar.border": "#B0C0F42E",
     "notificationsErrorIcon.foreground": "#F65A5A",
     "notificationsInfoIcon.foreground": "#387BFF",
     "notificationsWarningIcon.foreground": "#DC8730",

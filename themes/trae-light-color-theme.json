@@ -233,6 +233,7 @@
     "panelSectionHeader.border": "#4D6B992e",
     "tab.inactiveBackground": "#F8F8F9",
     "sideBar.background": "#FFF",
+    "sideBar.border": "#4D6B992e",
     "activityBarBadge.background": "#2F74FF",
     "activityBarBadge.foreground": "#FFFFFF",
     "settings.headerForeground": "#111214",

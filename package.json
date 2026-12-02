@@ -2,7 +2,7 @@
   "name": "trae-dark",
   "displayName": "Trae Dark",
   "description": "从 Trae CN 内置主题完整移植：暗色 / 深蓝 / 亮色三套，供 Cursor / VS Code 使用",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "publisher": "local",
   "license": "MIT",
   "engines": {

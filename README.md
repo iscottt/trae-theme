@@ -98,11 +98,12 @@ Trae CN 编辑器内置三套主题的完整移植，可直接在 Cursor / VS Co
 - **状态栏背景**：原值为 `#0000`（全透明），靠 Trae 自绘。移植后由 Cursor 按透明处理，视觉上贴合标题栏。
 - **`icube.*` 私有色键**：Trae 自定义的 20 余个键（如 `icube.colorBg1`）原样保留，Cursor 不认识会自动忽略。
 - **色值零改动**：三套的 colors / tokenColors / 语义色全部原样搬运，未做任何亮度或透明度调整；`editorUnnecessaryCode.opacity` 保持原值 `#00000080`。
+- **新增侧边栏右边框**：Trae 原主题没有定义 `sideBar.border`，而侧边栏与编辑器同底色（暗色都是 `#1A1B1D`），视觉上糊成一片。本版补了一条竖线，色值取自各套自身已有的分隔色系：暗色 `#E0E2F22E`（在 `#1A1B1D` 上呈 `#3E3F43`）、深蓝 `#B0C0F42E`（呈 `#333A4C`）、亮色 `#4D6B992e`（在 `#FFF` 上呈 `#DFE4ED`）。这是唯一一处主动新增。
 - 原文件里有一处笔误 `"button.separator": "#ODOEOF2E"`（含字母 O），属无效色值，一并保留未改。
 
 ## 安装
 
-已通过 VSIX 安装到：`~/.cursor/extensions/local.trae-dark-1.1.1`
+已通过 VSIX 安装到：`~/.cursor/extensions/local.trae-dark-1.1.2`
 
 1. `⌘⇧P` → `Developer: Reload Window`
 2. `⌘K ⌘T` → 选择 `Trae Dark` / `Trae Deep Blue` / `Trae Light`
