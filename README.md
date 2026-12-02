@@ -8,6 +8,22 @@ Trae CN 编辑器内置三套主题的完整移植，可直接在 Cursor / VS Co
 | `Trae Deep Blue` | Trae 深蓝 | dark | `#181D27` |
 | `Trae Light` | Trae 亮色 | light | `#FFF` |
 
+## 预览
+
+三张样张按各主题主题文件里的真实色值渲染（编辑器底色、行号、标签栏、状态栏、语法色、侧边栏边框、Git 改动标记都取自 JSON，非手工估色）。
+
+**Trae Dark**
+
+![Trae Dark](preview-dark.png)
+
+**Trae Deep Blue**
+
+![Trae Deep Blue](preview-deep-blue.png)
+
+**Trae Light**
+
+![Trae Light](preview-light.png)
+
 ## 来源
 
 从本机安装的 Trae CN 应用包内提取，非目测估值：
@@ -119,6 +135,9 @@ Trae CN 编辑器内置三套主题的完整移植，可直接在 Cursor / VS Co
 Trae Dark/
 ├── package.json
 ├── README.md
+├── preview-dark.png          # 预览样张（2880×1800）
+├── preview-deep-blue.png
+├── preview-light.png
 └── themes/
     ├── trae-dark-color-theme.json
     ├── trae-deep-blue-color-theme.json

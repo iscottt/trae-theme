@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1440px; height: 900px; overflow: hidden;
+  font-family: -apple-system, "SF Pro Text", "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased; background: #EDEFF2; }
+.win { width: 1440px; height: 900px; display: flex; flex-direction: column;
+  background: #FFF; color: #31353A; }
+.titlebar { height: 38px; flex: 0 0 38px; background: #EDEFF2; color: #31353A;
+  display: flex; align-items: center; padding: 0 14px; gap: 8px; font-size: 13px;
+  border-bottom: 1px solid #f8f8f9; position: relative; }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.d1 { background: #FF5F57; } .d2 { background: #FEBC2E; } .d3 { background: #28C840; }
+.title { position: absolute; left: 0; right: 0; text-align: center; opacity: .72; font-size: 12.5px; }
+.body { flex: 1; display: flex; min-height: 0; }
+.act { width: 48px; flex: 0 0 48px; background: #EDEFF2; color: #111214;
+  display: flex; flex-direction: column; align-items: center; padding-top: 6px; gap: 2px; }
+.act i { width: 48px; height: 44px; display: flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 19px; opacity: .55; position: relative; }
+.act i.on { opacity: 1; }
+.act i.on::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px;
+  background: #111214; border-radius: 0 2px 2px 0; }
+.side { width: 262px; flex: 0 0 262px; background: #FFF; color: #31353A;
+  border-right: 1px solid #4D6B992e; display: flex; flex-direction: column; overflow: hidden; }
+.sbhead { height: 36px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px 0 16px; font-size: 11px; letter-spacing: .06em; opacity: .72; }
+.tree { padding: 2px 0 6px; font-size: 13px; }
+.row { height: 24px; display: flex; align-items: center; gap: 6px; padding-right: 10px;
+  white-space: nowrap; }
+.row .tw { width: 12px; text-align: center; opacity: .6; font-size: 9px; }
+.row .ic { width: 14px; text-align: center; font-size: 11px; font-weight: 700; }
+.row .nm { overflow: hidden; text-overflow: ellipsis; }
+.mk { margin-left: auto; font-size: 11.5px; font-weight: 600; padding-left: 8px; }
+.sbsec { border-top: 1px solid #4D6B992e; padding: 6px 16px; font-size: 11px;
+  letter-spacing: .06em; opacity: .8; display: flex; align-items: center; gap: 6px; }
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.tabs { height: 36px; flex: 0 0 36px; background: #f8f8f9; display: flex; align-items: stretch;
+  border-bottom: 1px solid #4D6B9917; }
+.tab { display: flex; align-items: center; gap: 8px; padding: 0 14px; font-size: 12.5px;
+  color: #31353A; background: #FFF; border-right: 1px solid #4D6B9917;
+  border-top: 1px solid #000000; }
+.tab.off { background: transparent; border-top-color: transparent; opacity: .66; }
+.crumb { height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 18px;
+  font-size: 12px; opacity: .62; }
+.ed { flex: 1; display: flex; min-height: 0; font-family: "SF Mono", Menlo, monospace;
+  font-size: 13.7168px; line-height: 21px; padding-top: 6px; }
+.gutter { width: 62px; flex: 0 0 62px; text-align: right; padding-right: 14px;
+  color: #72767B; font-size: 12.2px; user-select: none; }
+.ln { height: 21px; position: relative; }
+.ln.cur { color: #111214; }
+.ln .gm { position: absolute; left: 7px; top: 4px; width: 2px; height: 13px; border-radius: 1px; }
+.code { flex: 1; padding-left: 4px; overflow: hidden; }
+.card { padding-left: 8px; }
+.card.cur { background: #72767B14; }
+.mm { width: 78px; flex: 0 0 78px; border-left: 1px solid #4D6B9917; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 3px; opacity: .5; }
+.mm span { height: 2px; border-radius: 1px; }
+.status { height: 26px; flex: 0 0 26px; background: #EDEFF2; color: #31353A;
+  display: flex; align-items: center; font-size: 11.5px; padding-right: 14px; gap: 16px; }
+.remote { background: #16825D; color: #FFF; height: 26px; display: flex;
+  align-items: center; padding: 0 14px 0 10px; gap: 6px; }
+.status .sp { flex: 1; }
+.status .it { display: flex; align-items: center; gap: 5px; opacity: .96; }
+</style></head><body>
+<div class="win">
+  <div class="titlebar">
+    <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+    <span class="title">Trae Light — Cursor</span>
+  </div>
+  <div class="body">
+    <div class="act">
+      <i class="on">▤</i><i>⌕</i><i>⑂</i><i>▷</i><i>⧉</i><i>⚙</i>
+    </div>
+    <div class="side">
+      <div class="sbhead"><span>TRAE-THEME</span><span>⋯</span></div>
+      <div class="row" style="padding-left:8px"><span class="ic" style="color:#8FA6C4">▾</span><span class="nm" style="">src</span></div>
+      <div class="row" style="padding-left:22px"><span class="ic" style="color:#8FA6C4">▾</span><span class="nm" style="">theme</span></div>
+      <div class="row" style="padding-left:36px"><span class="ic" style="color:#3FA9F5;font-size:10px;font-weight:600">◈</span><span class="nm" style="color:#2F6AE5">colorTheme.ts</span><span class="mk" style="color:#2F6AE5">M</span></div>
+      <div class="row" style="padding-left:36px"><span class="ic" style="color:#3FA9F5;font-size:10px;font-weight:600">◈</span><span class="nm" style="color:#2F6AE5">tokens.ts</span><span class="mk" style="color:#2F6AE5">M</span></div>
+      <div class="row" style="padding-left:36px"><span class="ic" style="color:#3FA9F5;font-size:10px;font-weight:600">◈</span><span class="nm" style="">index.ts</span></div>
+      <div class="row" style="padding-left:22px"><span class="ic" style="color:#8FA6C4">▾</span><span class="nm" style="">preview</span></div>
+      <div class="row" style="padding-left:36px"><span class="ic" style="color:#6FB3D2;font-size:10px;font-weight:600">◈</span><span class="nm" style="">gen.py</span><span class="mk" style="color:#2F6AE5">U</span></div>
+      <div class="row" style="padding-left:22px"><span class="ic" style="color:#3FA9F5;font-size:10px;font-weight:600">◈</span><span class="nm" style="">types.ts</span></div>
+      <div class="row" style="padding-left:8px"><span class="ic" style="color:#3FA9F5;font-size:10px;font-weight:600">◈</span><span class="nm" style="color:#2F6AE5">theme.config.ts</span><span class="mk" style="color:#2F6AE5">M</span></div>
+      <div class="row" style="padding-left:8px"><span class="ic" style="color:#E8C46A;font-size:10px;font-weight:600">{}</span><span class="nm" style="">package.json</span></div>
+      <div class="row" style="padding-left:8px"><span class="ic" style="color:#9BB0C9;font-size:10px;font-weight:600">▤</span><span class="nm" style="color:#2F6AE5">README.md</span><span class="mk" style="color:#2F6AE5">M</span></div>
+      <div class="row" style="padding-left:8px"><span class="ic" style="color:#E8836A;font-size:10px;font-weight:600">◇</span><span class="nm" style="">.gitignore</span></div>
+      <div class="sbsec"><span style="opacity:.6">›</span> OUTLINE</div>
+      <div class="sbsec"><span style="opacity:.6">›</span> 时间线</div>
+      <div class="sbsec"><span style="opacity:.6">›</span> BETTER COMMENTS</div>
+    </div>
+    <div class="main">
+      <div class="tabs">
+        <div class="tab"><span style="color:#3FA9F5">◈</span>colorTheme.ts</div>
+        <div class="tab off"><span style="color:#E8C46A">◈</span>tokens.ts</div>
+        <div class="tab off"><span style="color:#9BB0C9">◈</span>package.json</div>
+      </div>
+      <div class="crumb"><span>src</span><span>›</span><span>theme</span><span>›</span><span>colorTheme.ts</span></div>
+      <div class="ed">
+        <div class="gutter"><div class="ln">1</div><div class="ln">2</div><div class="ln">3</div><div class="ln">4</div><div class="ln">5</div><div class="ln">6</div><div class="ln">7</div><div class="ln">8</div><div class="ln">9</div><div class="ln">10</div><div class="ln">11</div><div class="ln">12</div><div class="ln"><span class="gm" style="background:#2F6AE5"></span>13</div><div class="ln">14</div><div class="ln"><span class="gm" style="background:#2F6AE5"></span>15</div><div class="ln"><span class="gm" style="background:#2F6AE5"></span>16</div><div class="ln">17</div><div class="ln">18</div><div class="ln">19</div><div class="ln cur">20</div><div class="ln">21</div><div class="ln"><span class="gm" style="background:#2F6AE5"></span>22</div><div class="ln"><span class="gm" style="background:#2F6AE5"></span>23</div><div class="ln">24</div><div class="ln">25</div><div class="ln">26</div><div class="ln">27</div><div class="ln">28</div><div class="ln">29</div><div class="ln">30</div><div class="ln">31</div><div class="ln">32</div><div class="ln">33</div></div>
+        <div class="code"><div class="card"><span style="color:#5F36B2">import</span>&nbsp;{&nbsp;createTheme&nbsp;}&nbsp;<span style="color:#5F36B2">from</span><span style="color:#4DA621">&nbsp;'@trae/theme'</span></div><div class="card"><span style="color:#5F36B2">import</span><span style="color:#5F36B2">&nbsp;type</span>&nbsp;{&nbsp;ColorScheme,&nbsp;TokenColor&nbsp;}&nbsp;<span style="color:#5F36B2">from</span><span style="color:#4DA621">&nbsp;'./types'</span></div><div class="card">&nbsp;</div><div class="card"><span style="color:#5F36B2">export</span><span style="color:#5F36B2">&nbsp;interface</span><span style="color:#B15EF2">&nbsp;TraeThemeOptions</span>&nbsp;{</div><div class="card">&nbsp;&nbsp;<span style="color:#17181A">name</span><span style="color:#31353A">:</span><span style="color:#5F36B2">&nbsp;string</span></div><div class="card">&nbsp;&nbsp;<span style="color:#17181A">type</span><span style="color:#31353A">:</span><span style="color:#4DA621">&nbsp;'dark'</span><span style="color:#000000">&nbsp;|</span><span style="color:#4DA621">&nbsp;'light'</span></div><div class="card">&nbsp;&nbsp;<span style="color:#17181A">accent</span><span style="color:#31353A">?</span><span style="color:#31353A">:</span><span style="color:#5F36B2">&nbsp;string</span></div><div class="card"><span style="color:#31353A">}</span></div><div class="card">&nbsp;</div><div class="card"><span style="color:#5F36B2">const</span><span style="color:#C99100">&nbsp;DEFAULT_ACCENT</span><span style="color:#000000">&nbsp;=</span><span style="color:#4DA621">&nbsp;'#80BBFF'</span></div><div class="card">&nbsp;</div><div class="card"><span style="color:#5F36B2">export&nbsp;</span><span style="color:#5F36B2">function&nbsp;</span><span style="color:#4078F2">buildTheme</span><span style="color:#31353A">(</span><span style="color:#C99100">options</span><span style="color:#31353A">:&nbsp;</span><span style="color:#B15EF2">TraeThemeOptions</span><span style="color:#31353A">):&nbsp;</span><span style="color:#B15EF2">ColorScheme</span>&nbsp;{</div><div class="card">&nbsp;&nbsp;<span style="color:#5F36B2">const</span>&nbsp;{&nbsp;<span style="color:#C99100">name</span><span style="color:#31353A">,&nbsp;</span><span style="color:#C99100">type</span><span style="color:#31353A">,&nbsp;</span><span style="color:#C99100">accent</span>&nbsp;=&nbsp;<span style="color:#C99100">DEFAULT_ACCENT</span>&nbsp;}&nbsp;=&nbsp;<span style="color:#C99100">options</span></div><div class="card">&nbsp;</div><div class="card">&nbsp;&nbsp;<span style="color:#8393A3">//&nbsp;暗色沿用&nbsp;Trae&nbsp;CN&nbsp;原值，亮色走浅色语法色</span></div><div class="card">&nbsp;&nbsp;<span style="color:#5F36B2">const&nbsp;</span><span style="color:#C99100">base</span><span style="color:#000000">&nbsp;=&nbsp;</span><span style="color:#C99100">type</span><span style="color:#000000">&nbsp;===</span><span style="color:#4DA621">&nbsp;'dark'</span><span style="color:#000000">&nbsp;?</span><span style="color:#4DA621">&nbsp;'vs-dark'</span><span style="color:#000000">&nbsp;:</span><span style="color:#4DA621">&nbsp;'vs'</span></div><div class="card">&nbsp;</div><div class="card">&nbsp;&nbsp;<span style="color:#5F36B2">return</span>&nbsp;{</div><div class="card">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#17181A">name</span><span style="color:#31353A">,</span></div><div class="card cur">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#17181A">type</span><span style="color:#31353A">,</span></div><div class="card">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#17181A">colors</span><span style="color:#31353A">:&nbsp;{</span></div><div class="card">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#17181A">'editor.background'</span><span style="color:#31353A">:&nbsp;</span><span style="color:#C99100">type</span><span style="color:#000000">&nbsp;===</span><span style="color:#4DA621">&nbsp;'dark'</span><span style="color:#000000">&nbsp;?</span><span style="color:#4DA621">&nbsp;'#1A1B1D'</span><span style="color:#000000">&nbsp;:</span><span style="color:#4DA621">&nbsp;'#FFFFFF'</span><span style="color:#31353A">,</span></div><div class="card">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#17181A">'sideBar.border'</span><span style="color:#31353A">:&nbsp;</span><span style="color:#C99100">accent</span><span style="color:#31353A">,</span></div><div class="card">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#31353A">},</span></div><div class="card">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#17181A">tokenColors</span><span style="color:#31353A">:&nbsp;[</span></div><div class="card">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#31353A">{&nbsp;</span><span style="color:#17181A">scope</span><span style="color:#31353A">:&nbsp;</span><span style="color:#4DA621">'keyword'</span><span style="color:#31353A">,&nbsp;</span><span style="color:#17181A">settings</span><span style="color:#31353A">:&nbsp;{&nbsp;</span><span style="color:#17181A">foreground</span><span style="color:#31353A">:&nbsp;</span><span style="color:#4DA621">'#B38CFF'</span><span style="color:#31353A">&nbsp;}&nbsp;},</span></div><div class="card">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#31353A">{&nbsp;</span><span style="color:#17181A">scope</span><span style="color:#31353A">:&nbsp;</span><span style="color:#4DA621">'string'</span><span style="color:#31353A">,&nbsp;</span><span style="color:#17181A">settings</span><span style="color:#31353A">:&nbsp;{&nbsp;</span><span style="color:#17181A">foreground</span><span style="color:#31353A">:&nbsp;</span><span style="color:#4DA621">'#82D99F'</span><span style="color:#31353A">&nbsp;}&nbsp;},</span></div><div class="card">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#31353A">{&nbsp;</span><span style="color:#17181A">scope</span><span style="color:#31353A">:&nbsp;</span><span style="color:#4DA621">'comment'</span><span style="color:#31353A">,&nbsp;</span><span style="color:#17181A">settings</span><span style="color:#31353A">:&nbsp;{&nbsp;</span><span style="color:#17181A">foreground</span><span style="color:#31353A">:&nbsp;</span><span style="color:#4DA621">'#737780'</span><span style="color:#31353A">&nbsp;}&nbsp;},</span></div><div class="card">&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#31353A">],</span></div><div class="card">&nbsp;&nbsp;<span style="color:#31353A">}</span></div><div class="card"><span style="color:#31353A">}</span></div><div class="card">&nbsp;</div><div class="card"><span style="color:#5F36B2">export</span><span style="color:#5F36B2">&nbsp;default</span><span style="color:#4078F2">&nbsp;buildTheme</span></div></div>
+        <div class="mm"><span style="width:70%;background:#5F36B2;opacity:0.55"></span><span style="width:46%;background:#31353A;opacity:0.32"></span><span style="width:26%;background:#8393A3;opacity:0.55"></span><span style="width:62%;background:#4DA621;opacity:0.55"></span><span style="width:36%;background:#4078F2;opacity:0.55"></span><span style="width:54%;background:#31353A;opacity:0.32"></span><span style="width:22%;background:#8393A3;opacity:0.55"></span><span style="width:68%;background:#B15EF2;opacity:0.55"></span><span style="width:42%;background:#31353A;opacity:0.32"></span><span style="width:32%;background:#E54595;opacity:0.55"></span><span style="width:58%;background:#31353A;opacity:0.32"></span><span style="width:24%;background:#8393A3;opacity:0.55"></span><span style="width:50%;background:#4DA621;opacity:0.55"></span><span style="width:38%;background:#31353A;opacity:0.32"></span><span style="width:64%;background:#5F36B2;opacity:0.55"></span><span style="width:44%;background:#31353A;opacity:0.32"></span><span style="width:30%;background:#8393A3;opacity:0.55"></span><span style="width:56%;background:#17181A;opacity:0.55"></span><span style="width:40%;background:#31353A;opacity:0.32"></span><span style="width:34%;background:#4DA621;opacity:0.55"></span><span style="width:48%;background:#31353A;opacity:0.32"></span><span style="width:60%;background:#4078F2;opacity:0.55"></span><span style="width:28%;background:#8393A3;opacity:0.55"></span><span style="width:52%;background:#31353A;opacity:0.32"></span><span style="width:36%;background:#C99100;opacity:0.55"></span><span style="width:46%;background:#31353A;opacity:0.32"></span><span style="width:70%;background:#5F36B2;opacity:0.55"></span><span style="width:46%;background:#31353A;opacity:0.32"></span><span style="width:26%;background:#8393A3;opacity:0.55"></span><span style="width:62%;background:#4DA621;opacity:0.55"></span><span style="width:36%;background:#4078F2;opacity:0.55"></span><span style="width:54%;background:#31353A;opacity:0.32"></span><span style="width:22%;background:#8393A3;opacity:0.55"></span><span style="width:68%;background:#B15EF2;opacity:0.55"></span><span style="width:42%;background:#31353A;opacity:0.32"></span><span style="width:32%;background:#E54595;opacity:0.55"></span><span style="width:58%;background:#31353A;opacity:0.32"></span><span style="width:24%;background:#8393A3;opacity:0.55"></span><span style="width:50%;background:#4DA621;opacity:0.55"></span><span style="width:38%;background:#31353A;opacity:0.32"></span><span style="width:64%;background:#5F36B2;opacity:0.55"></span><span style="width:44%;background:#31353A;opacity:0.32"></span><span style="width:30%;background:#8393A3;opacity:0.55"></span><span style="width:56%;background:#17181A;opacity:0.55"></span><span style="width:40%;background:#31353A;opacity:0.32"></span><span style="width:34%;background:#4DA621;opacity:0.55"></span><span style="width:48%;background:#31353A;opacity:0.32"></span><span style="width:60%;background:#4078F2;opacity:0.55"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="status">
+    <div class="remote"><span>⇄</span><span>dev</span></div>
+    <div class="it">↻ topci-live-crm-kj</div>
+    <div class="it">✕ 1</div>
+    <div class="it">⚠ 0</div>
+    <div class="sp"></div>
+    <div class="it">Grok Build Tab</div><div class="it">rosydawn (2 天前)</div><div class="it">行 23, 列 5</div><div class="it">12ff190</div><div class="it">100.00% AI</div><div class="it">Prettier</div>
+  </div>
+</div>
+</body></html>
