@@ -1,0 +1,47 @@
+{
+  "name": "trae-dark",
+  "displayName": "Trae Dark",
+  "description": "从 Trae CN 内置主题完整移植：暗色 / 深蓝 / 亮色三套，供 Cursor / VS Code 使用",
+  "version": "1.1.1",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "trae",
+    "trae-cn"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Trae Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/trae-dark-color-theme.json"
+      },
+      {
+        "label": "Trae Deep Blue",
+        "uiTheme": "vs-dark",
+        "path": "./themes/trae-deep-blue-color-theme.json"
+      },
+      {
+        "label": "Trae Light",
+        "uiTheme": "vs",
+        "path": "./themes/trae-light-color-theme.json"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iscottt/trae-theme.git"
+  },
+  "homepage": "https://github.com/iscottt/trae-theme",
+  "bugs": {
+    "url": "https://github.com/iscottt/trae-theme/issues"
+  }
+}
